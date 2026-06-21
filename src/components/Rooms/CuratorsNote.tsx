@@ -109,7 +109,7 @@ const SOFTWARE = [
 export default function CuratorsNote() {
   const [lightbox, setLightbox] = useState<string | null>(null);
   const [philoIdx, setPhiloIdx] = useState(0);
-  const isMobile = useIsMobile();
+  const isMobile = useIsMobile(1024);
 
   useEffect(() => {
     const t = setInterval(() => setPhiloIdx(i => (i + 1) % PHILOSOPHY.length), 4500);

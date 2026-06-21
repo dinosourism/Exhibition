@@ -66,7 +66,7 @@ export default function LandingTitle() {
   const { isLanding, dismissLanding, phase, enterRoom } = useMuseum();
   const [hoverTitle, setHoverTitle] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const isMobile = useIsMobile();
+  const isMobile = useIsMobile(1024);
 
   useEffect(() => { setMounted(true); }, []);
 
