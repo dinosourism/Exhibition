@@ -111,9 +111,6 @@ export default function MuseumScene() {
       {/* Film grain — topmost atmosphere layer */}
       <FilmGrain />
 
-      {/* Curator's welcome card — first visit only, z:45 */}
-      <WelcomeCard />
-
       {/* Dotted wayfinding path — overview phase, z:43 */}
       <DottedPath />
 
