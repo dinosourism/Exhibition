@@ -8,17 +8,16 @@ import { useMuseum, ROOMS } from "@/context/MuseumContext";
 
 // Hardcoded firefly positions — no Math.random at render (avoids hydration mismatch)
 const FIREFLY_DEFS = [
-  { ox: -42, oy: 10,  size: 3.0, del: 0.0,  dur: 3.2, warm: true  },
-  { ox: 26,  oy: -30, size: 2.5, del: 0.9,  dur: 2.8, warm: true  },
-  { ox: 48,  oy: 24,  size: 2.2, del: 1.6,  dur: 3.5, warm: true  },
-  { ox: -14, oy: 38,  size: 2.0, del: 0.45, dur: 3.0, warm: true  },
-  { ox: 18,  oy: -12, size: 2.6, del: 2.1,  dur: 3.8, warm: true  },
-  { ox: -54, oy: -20, size: 1.8, del: 1.2,  dur: 2.6, warm: false },
-  { ox: 62,  oy: -6,  size: 1.6, del: 2.8,  dur: 4.0, warm: true  },
+  { ox: -42, oy: 10,  size: 3.0, del: 0.0,  dur: 3.2, warm: true },
+  { ox: 26,  oy: -30, size: 2.5, del: 0.9,  dur: 2.8, warm: true },
+  { ox: 48,  oy: 24,  size: 2.2, del: 1.6,  dur: 3.5, warm: true },
+  { ox: -14, oy: 38,  size: 2.0, del: 0.45, dur: 3.0, warm: true },
+  { ox: 18,  oy: -12, size: 2.6, del: 2.1,  dur: 3.8, warm: true },
+  { ox: -54, oy: -20, size: 1.8, del: 1.2,  dur: 2.6, warm: true },
+  { ox: 62,  oy: -6,  size: 1.6, del: 2.8,  dur: 4.0, warm: true },
 ];
 
-function Firefly({ ox, oy, size, del, dur, warm }: typeof FIREFLY_DEFS[0]) {
-  const isBlue = !warm;
+function Firefly({ ox, oy, size, del, dur }: typeof FIREFLY_DEFS[0]) {
   return (
     <motion.div
       style={{
@@ -28,17 +27,15 @@ function Firefly({ ox, oy, size, del, dur, warm }: typeof FIREFLY_DEFS[0]) {
         width:         `${size}px`,
         height:        `${size}px`,
         borderRadius:  "50%",
-        background:    isBlue ? "rgba(48,92,140,0.95)" : "rgba(255,242,188,0.95)",
-        boxShadow:     isBlue
-          ? `0 0 ${size * 3}px ${size * 1.5}px rgba(48,92,140,0.30)`
-          : `0 0 ${size * 2.5}px ${size * 1.2}px rgba(255,226,120,0.40)`,
-        filter:        `blur(${isBlue ? 1.5 : 0.8}px)`,
+        background:    "rgba(255,232,150,0.95)",
+        boxShadow:     `0 0 ${size * 3}px ${size * 1.5}px rgba(255,210,80,0.45)`,
+        filter:        "blur(0.8px)",
         mixBlendMode:  "screen",
         pointerEvents: "none",
       }}
       initial={{ opacity: 0, scale: 0 }}
       animate={{
-        opacity: isBlue ? [0, 0.45, 0.30, 0.50, 0] : [0, 0.80, 0.55, 0.85, 0],
+        opacity: [0, 0.85, 0.60, 0.90, 0],
         scale:   [0, 1, 0.85, 1.1, 0],
         y:       [0, -20, -36, -52, -68],
       }}
@@ -46,7 +43,7 @@ function Firefly({ ox, oy, size, del, dur, warm }: typeof FIREFLY_DEFS[0]) {
         duration:    dur,
         delay:       del,
         repeat:      Infinity,
-        repeatDelay: isBlue ? 9 : (1.0 + del),
+        repeatDelay: 1.0 + del,
         ease:        "easeInOut",
       }}
     />
@@ -71,7 +68,7 @@ function GlassReflection({ active }: { active: boolean }) {
               top:        0,
               bottom:     0,
               width:      "35%",
-              background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent)",
+              background: "linear-gradient(90deg, transparent, rgba(255,245,220,0.09), transparent)",
               skewX:      "-12deg",
             }}
             initial={{ left: "-40%" }}
@@ -113,8 +110,8 @@ export default function FrameLayer() {
                 position:        "absolute",
                 inset:           0,
                 filter:          hovered
-                  ? "brightness(1.06) drop-shadow(0 0 14px rgba(48,92,140,0.18)) drop-shadow(0 0 6px rgba(184,168,122,0.18))"
-                  : "brightness(1)    drop-shadow(0 0 0px transparent)",
+                  ? "brightness(1.10) drop-shadow(0 0 18px rgba(255,220,130,0.50)) drop-shadow(0 0 38px rgba(255,200,90,0.22))"
+                  : "brightness(1.02) drop-shadow(0 0 6px rgba(255,210,110,0.14))",
                 transform:       hovered ? "scale(1.01)" : "scale(1)",
                 transformOrigin: `${room.xPct * 100}% ${room.yPct * 100}%`,
                 transition:      "filter 600ms ease-in-out, transform 600ms ease-in-out",

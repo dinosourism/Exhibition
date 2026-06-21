@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useMuseum, ROOMS } from "@/context/MuseumContext";
 import { RoomId } from "@/types";
 import FrameLayer from "./FrameLayer";
+import MuseumLighting from "./MuseumLighting";
 import MuseumCursorLabel from "./MuseumCursorLabel";
 
 // Parallax multipliers
@@ -258,6 +259,9 @@ export default function BuildingView() {
         <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 15 }}>
           <FrameLayer />
         </div>
+
+        {/* MuseumLighting — spotlight cones + wall wash (z:25, mix-blend: screen) */}
+        <MuseumLighting />
 
         {/* Layer1 — Foreground architectural facade (z:40) — proscenium arch with cut-out openings */}
         {/* ALL UI elements (typography, effects, cursor, modal) must be above this at z:1000+ */}
