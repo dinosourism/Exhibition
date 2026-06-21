@@ -48,7 +48,7 @@ export default function WelcomeCard() {
           style={{
             position: "fixed",
             top: "50%",
-            left: "44%",
+            left: "50%",
             transform: "translate(-50%, -50%)",
             zIndex: 200,
             pointerEvents: "none",
@@ -63,7 +63,7 @@ export default function WelcomeCard() {
               border: "1px solid rgba(184,168,122,0.20)",
               borderRadius: "12px",
               boxShadow: "0 28px 80px rgba(0,0,0,0.14), 0 6px 24px rgba(0,0,0,0.06)",
-              padding: "56px 68px 52px",
+              padding: "clamp(24px,5vw,56px) clamp(16px,7vw,68px) clamp(20px,5vw,52px)",
               pointerEvents: "auto",
               position: "relative",
               overflow: "hidden",
@@ -101,7 +101,7 @@ export default function WelcomeCard() {
             {/* Museum plaque title */}
             <h2 style={{
               fontFamily: IT,
-              fontSize: "1.80rem",
+              fontSize: "clamp(1.2rem, 3.5vw, 1.80rem)",
               letterSpacing: "0.18em",
               color: "rgba(46,46,43,0.88)",
               lineHeight: 1.05,
@@ -130,7 +130,7 @@ export default function WelcomeCard() {
             </p>
             <h3 style={{
               fontFamily: IT,
-              fontSize: "2.10rem",
+              fontSize: "clamp(1.4rem, 4vw, 2.10rem)",
               letterSpacing: "0.10em",
               color: "rgba(46,46,43,0.90)",
               lineHeight: 1.08,

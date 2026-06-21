@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useMuseum } from "@/context/MuseumContext";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import { RoomId } from "@/types";
 
 const BG    = "#2e2e2b";
@@ -25,6 +26,7 @@ const PICKER_ROOMS = [
 
 export default function RoomPickerPopup() {
   const { roomPickerPos, hideRoomPicker, enterRoom } = useMuseum();
+  const isMobile = useIsMobile();
   const [mounted,  setMounted]  = useState(false);
   const [hovered,  setHovered]  = useState<string | null>(null);
   const [stablePos, setStablePos] = useState<{ x: number; y: number } | null>(null);
@@ -75,7 +77,7 @@ export default function RoomPickerPopup() {
     return () => window.removeEventListener("keydown", handle);
   }, [roomPickerPos, hideRoomPicker]);
 
-  if (!mounted || !stablePos) return null;
+  if (!mounted || !stablePos || isMobile) return null;
 
   // Clamp position so popup stays within viewport
   const MARGIN = 10;

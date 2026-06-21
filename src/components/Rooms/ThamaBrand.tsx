@@ -76,7 +76,7 @@ export default function ThamaBrand() {
           RIGHT: floating title → horizontal video
                  → generous breathing → objective
           ══════════════════════════════════════════ */}
-      <section style={{ padding: "80px 80px 96px" }}>
+      <section style={{ padding: "clamp(20px,6vh,80px) clamp(16px,5vw,80px) clamp(20px,6vh,96px)" }}>
         <div style={{ display: "flex", gap: "36px", alignItems: "flex-start" }}>
 
           {/* LEFT — tall vertical video */}
@@ -104,7 +104,7 @@ export default function ThamaBrand() {
             <div style={{ textAlign: "right", marginBottom: "20px" }}>
               <p style={{
                 fontFamily: IT,
-                fontSize: "42px",
+                fontSize: "clamp(22px, 5vw, 42px)",
                 color: "#000",
                 fontWeight: 400,
                 lineHeight: 1.0,
@@ -167,7 +167,7 @@ export default function ThamaBrand() {
           Fixed editorial grid — content-width cards
           Icons enlarged to match visual weight
           ══════════════════════════════════════════ */}
-      <section style={{ padding: "44px 80px 80px" }}>
+      <section style={{ padding: "clamp(20px,4vh,44px) clamp(16px,5vw,80px) clamp(20px,6vh,80px)" }}>
 
         <div style={{
           display: "flex",
@@ -177,7 +177,7 @@ export default function ThamaBrand() {
         }}>
           <h2 style={{
             fontFamily: IT,
-            fontSize: "48px",
+            fontSize: "clamp(28px, 5.5vw, 48px)",
             color: "#000",
             fontWeight: 400,
             lineHeight: 1,
@@ -217,7 +217,7 @@ export default function ThamaBrand() {
             >
               <p style={{
                 fontFamily: IT,
-                fontSize: "64px",
+                fontSize: "clamp(36px, 7.5vw, 64px)",
                 color: "#000",
                 fontWeight: 400,
                 lineHeight: 0.9,

@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { Eye, Heart, Download, Mail, FileText, Building2 } from "lucide-react";
+import { Download, Mail, FileText, Building2 } from "lucide-react";
+import { useIsMobile } from "@/hooks/useIsMobile";
 
 // ── Palette ──────────────────────────────────────────────────────────
 const BG    = "#F7F4EF";
@@ -104,70 +105,19 @@ const SOFTWARE = [
   "Figma", "Visual Studio Code",
 ];
 
-// ── Types ─────────────────────────────────────────────────────────────
-interface HeartP { id: number; x: number; y: number; dx: number; dy: number; sc: number; dl: number; }
-
 // ═════════════════════════════════════════════════════════════════════
 export default function CuratorsNote() {
   const [lightbox, setLightbox] = useState<string | null>(null);
-  const [stats,    setStats]    = useState({ visitors: 0, likes: 0 });
-  const [liked,    setLiked]    = useState(false);
-  const [hearts,   setHearts]   = useState<HeartP[]>([]);
-  const [feedName, setFeedName] = useState("");
-  const [feedMsg,  setFeedMsg]  = useState("");
   const [philoIdx, setPhiloIdx] = useState(0);
-  const hRef = useRef(0);
-
-  useEffect(() => {
-    if (localStorage.getItem("siriwan_liked") === "1") setLiked(true);
-    fetch("/api/stats").then(r => r.json()).then(setStats).catch(() => {});
-    if (!sessionStorage.getItem("sw_sess")) {
-      sessionStorage.setItem("sw_sess", "1");
-      fetch("/api/stats", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "visit" }) })
-        .then(r => r.json()).then(setStats).catch(() => {});
-    }
-  }, []);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     const t = setInterval(() => setPhiloIdx(i => (i + 1) % PHILOSOPHY.length), 4500);
     return () => clearInterval(t);
   }, []);
 
-  function spawnHearts(e: React.MouseEvent<HTMLButtonElement>) {
-    if (liked) return;
-    const { clientX: cx, clientY: cy } = e;
-    setHearts(h => [...h, ...Array.from({ length: 8 }, (_, i) => ({
-      id: hRef.current++ * 10 + i,
-      x: cx + (Math.random() - 0.5) * 36, y: cy,
-      dx: (Math.random() - 0.5) * 100, dy: -(55 + Math.random() * 80),
-      sc: 0.4 + Math.random() * 0.65, dl: Math.random() * 0.25,
-    }))]);
-    setLiked(true);
-    setStats(s => ({ ...s, likes: s.likes + 1 }));
-    localStorage.setItem("siriwan_liked", "1");
-    fetch("/api/stats", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "like" }) })
-      .then(r => r.json()).then(setStats).catch(() => {});
-  }
-
-  function sendFeedback() {
-    if (!feedMsg.trim()) return;
-    const sub  = encodeURIComponent(feedName ? `Portfolio Feedback from ${feedName}` : "Portfolio Feedback");
-    const body = encodeURIComponent(`${feedName ? `From: ${feedName}\n\n` : ""}${feedMsg}`);
-    window.location.href = `mailto:siriwansareerat.com?subject=${sub}&body=${body}`;
-  }
-
   return (
     <>
-      {/* ── Floating hearts ── */}
-      {hearts.map(h => (
-        <motion.div key={h.id}
-          initial={{ x: h.x, y: h.y, opacity: 1, scale: 1 }}
-          animate={{ x: h.x + h.dx, y: h.y + h.dy, opacity: 0, scale: h.sc }}
-          transition={{ duration: 0.85, delay: h.dl, ease: "easeOut" }}
-          onAnimationComplete={() => setHearts(p => p.filter(p2 => p2.id !== h.id))}
-          style={{ position: "fixed", left: 0, top: 0, fontSize: "20px", color: ROSE, pointerEvents: "none", zIndex: 9999 }}
-        >♥</motion.div>
-      ))}
 
       {/* ── Lightbox ── */}
       <AnimatePresence>
@@ -197,7 +147,7 @@ export default function CuratorsNote() {
             position: "sticky", top: 0, zIndex: 100,
             background: BG,
             borderBottom: `1px solid ${GOLD}28`,
-            padding: "13px 56px",
+            padding: "13px clamp(12px,4vw,56px)",
             display: "flex", alignItems: "center", gap: "18px",
           }}
         >
@@ -255,7 +205,7 @@ export default function CuratorsNote() {
         </motion.div>
 
         {/* ── Scrollable content ── */}
-        <div style={{ padding: "28px 56px 56px" }}>
+        <div style={{ padding: "28px clamp(12px,4vw,56px) 56px" }}>
 
         {/* Archive band */}
         <motion.div {...fu(0)} style={{ display: "flex", alignItems: "center", gap: "16px", marginBottom: "30px" }}>
@@ -364,7 +314,7 @@ export default function CuratorsNote() {
             ══════════════════════════════════════ */}
 
         {/* Software + Credentials — side by side */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "40px", marginBottom: "32px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: "40px", marginBottom: "32px" }}>
 
           {/* Software */}
           <motion.div {...fu(0.1)}>
@@ -476,80 +426,6 @@ export default function CuratorsNote() {
             ))}
           </div>
         </div>
-
-        <Divider />
-
-        {/* ══════════════════════════════════════
-            §4  VISITOR BOOK
-            ══════════════════════════════════════ */}
-        <motion.div {...fu(0.0)}>
-          <p style={{ fontFamily: RL, fontSize: "0.62rem", letterSpacing: "0.32em", textTransform: "uppercase", color: STEEL, marginBottom: "6px" }}>
-            Visitor Book
-          </p>
-
-          {/* Underline draws itself */}
-          <motion.div
-            initial={{ scaleX: 0 }} animate={{ scaleX: 1 }}
-            transition={{ delay: 0.35, duration: 0.75, ease: "easeOut" }}
-            style={{ height: "1px", background: `${GOLD}33`, transformOrigin: "left", marginBottom: "14px" }}
-          />
-
-          <p style={{ fontFamily: IT, fontSize: "1.0rem", fontStyle: "italic", color: `${DARK}88`, lineHeight: 1.65, margin: "0 0 18px" }}>
-            Leave a message for the curator, share your thoughts on the exhibition, or simply say hello.
-          </p>
-
-          {/* Stats row */}
-          <div style={{ display: "flex", alignItems: "center", gap: "18px", marginBottom: "16px", flexWrap: "wrap" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-              <Eye size={12} color={STEEL} strokeWidth={1.5} />
-              <span style={{ fontFamily: IT, fontSize: "1.2rem", color: DARK, lineHeight: 1 }}>{stats.visitors}</span>
-              <span style={{ fontFamily: RL, fontSize: "0.58rem", letterSpacing: "0.18em", textTransform: "uppercase", color: STEEL }}>visitors</span>
-            </div>
-            <div style={{ width: "1px", height: "16px", background: `${GOLD}33` }} />
-            <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-              <Heart size={12} color={liked ? ROSE : STEEL} strokeWidth={1.5} fill={liked ? ROSE : "none"} />
-              <span style={{ fontFamily: IT, fontSize: "1.2rem", color: liked ? ROSE : DARK, lineHeight: 1, transition: "color 0.3s" }}>{stats.likes}</span>
-              <span style={{ fontFamily: RL, fontSize: "0.58rem", letterSpacing: "0.18em", textTransform: "uppercase", color: STEEL }}>likes</span>
-            </div>
-            <div style={{ width: "1px", height: "16px", background: `${GOLD}33` }} />
-            <motion.button onClick={spawnHearts} disabled={liked}
-              whileHover={!liked ? { y: -2 } : {}}
-              transition={{ duration: 0.35, ease: "easeOut" }}
-              style={{ background: liked ? `${ROSE}0E` : "transparent", border: `1px solid ${liked ? `${ROSE}44` : `${GOLD}44`}`, padding: "6px 14px", cursor: liked ? "default" : "pointer", display: "flex", alignItems: "center", gap: "6px", transition: "all 0.35s ease" }}>
-              <Heart size={11} color={liked ? ROSE : GOLD} strokeWidth={1.5} fill={liked ? ROSE : "none"} />
-              <span style={{ fontFamily: RL, fontSize: "0.60rem", letterSpacing: "0.18em", textTransform: "uppercase", color: liked ? ROSE : STEEL }}>
-                {liked ? "LIKED" : "LEAVE A LIKE"}
-              </span>
-            </motion.button>
-          </div>
-
-          {/* Form */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 2fr", gap: "14px" }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: "7px" }}>
-              <label style={{ fontFamily: RL, fontSize: "0.58rem", letterSpacing: "0.22em", textTransform: "uppercase", color: STEEL }}>
-                Your Name
-              </label>
-              <input type="text" value={feedName} onChange={e => setFeedName(e.target.value)} placeholder="Optional"
-                style={{ padding: "9px 11px", background: "rgba(255,255,255,0.55)", border: `1px solid ${GOLD}2E`, fontFamily: RL, fontSize: "0.68rem", color: DARK, outline: "none", width: "100%", boxSizing: "border-box" }} />
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: "7px" }}>
-              <label style={{ fontFamily: RL, fontSize: "0.58rem", letterSpacing: "0.22em", textTransform: "uppercase", color: STEEL }}>
-                Message
-              </label>
-              <div style={{ display: "flex", gap: "10px" }}>
-                <textarea value={feedMsg} onChange={e => setFeedMsg(e.target.value)} placeholder="Your message…" rows={3}
-                  style={{ flex: 1, padding: "9px 11px", background: "rgba(255,255,255,0.55)", border: `1px solid ${GOLD}2E`, fontFamily: RL, fontSize: "0.68rem", color: DARK, outline: "none", resize: "none", lineHeight: 1.7, boxSizing: "border-box" }} />
-                <motion.button onClick={sendFeedback} disabled={!feedMsg.trim()}
-                  whileHover={feedMsg.trim() ? { backgroundColor: `${STEEL}0E`, y: -1 } : {}}
-                  transition={{ duration: 0.35, ease: "easeInOut" }}
-                  style={{ alignSelf: "flex-end", background: "transparent", border: `1px solid ${feedMsg.trim() ? `${STEEL}55` : `${STEEL}22`}`, padding: "10px 18px", cursor: feedMsg.trim() ? "pointer" : "default", display: "flex", alignItems: "center", gap: "8px", opacity: feedMsg.trim() ? 1 : 0.38, transition: "opacity 0.35s ease, border-color 0.35s ease", whiteSpace: "nowrap" }}>
-                  <span style={{ fontFamily: RL, fontSize: "0.62rem", letterSpacing: "0.22em", textTransform: "uppercase", color: STEEL }}>SEND TO CURATOR</span>
-                  <span style={{ fontFamily: RL, fontSize: "0.72rem", color: STEEL }}>→</span>
-                </motion.button>
-              </div>
-            </div>
-          </div>
-        </motion.div>
 
         </div>{/* end scrollable content */}
       </div>

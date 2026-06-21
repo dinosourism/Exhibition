@@ -135,6 +135,12 @@ button,
   }
 }
 
+@media (max-width: 767px) {
+  .room-scroll {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
 .masonry-grid > * {
   break-inside: avoid;
   margin-bottom: 8px;

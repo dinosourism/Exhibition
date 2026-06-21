@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useMuseum } from "@/context/MuseumContext";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import BuildingView from "./BuildingView";
 import FilmGrain from "./FilmGrain";
 import ParticleSystem from "./ParticleSystem";
@@ -12,6 +13,7 @@ import LoadingScreen from "./LoadingScreen";
 import WelcomeCard from "./WelcomeCard";
 import DottedPath from "./DottedPath";
 import RoomPickerPopup from "./RoomPickerPopup";
+import RotatePrompt from "./RotatePrompt";
 import ThamaBrand from "@/components/Rooms/ThamaBrand";
 import PDMBrands from "@/components/Rooms/PDMBrands";
 import KCERA from "@/components/Rooms/KCERA";
@@ -51,6 +53,7 @@ const SECONDARY_VIDEOS = [
 
 export default function MuseumScene() {
   const { phase, currentRoom, isLanding, dismissLanding, exitRoom } = useMuseum();
+  const isMobile = useIsMobile();
 
   // Idle preload secondary assets once building view is ready
   useEffect(() => {
@@ -90,6 +93,9 @@ export default function MuseumScene() {
       className="fixed inset-0 w-screen h-screen overflow-hidden"
       style={{ background: "#2e2e2b" }}
     >
+      {/* Rotate-to-landscape prompt — portrait mobile only, z:99999 */}
+      <RotatePrompt />
+
       {/* Loading screen — z:9999, unmounts after videos preloaded */}
       <LoadingScreen />
 
@@ -145,10 +151,10 @@ export default function MuseumScene() {
             className="fixed overflow-hidden"
             style={{
               zIndex: 1031,
-              top: "5vh",
-              bottom: "5vh",
-              left: "22vw",
-              right: "22vw",
+              top:    isMobile ? "2vh"  : "5vh",
+              bottom: isMobile ? "2vh"  : "5vh",
+              left:   isMobile ? "3vw"  : "22vw",
+              right:  isMobile ? "3vw"  : "22vw",
               background: "rgba(255,255,255,0.95)",
               boxShadow: "0 24px 60px rgba(0,0,0,0.35)",
             }}
@@ -165,7 +171,7 @@ export default function MuseumScene() {
               onClick={exitRoom}
               aria-label="Close"
             >
-              <X size={44} style={{ color: "rgba(74,74,70,0.28)" }} />
+              <X size={isMobile ? 32 : 44} style={{ color: "rgba(74,74,70,0.28)" }} />
             </button>
 
             {/* Scrollable content */}

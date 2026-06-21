@@ -37,12 +37,6 @@ next-env.d.ts
 # Vercel
 .vercel
 
-# Large video files (exceed GitHub 100MB limit)
-assets/**/*.mp4
-assets/**/*.MP4
-public/assets/**/*.mp4
-public/assets/**/*.MP4
-
 # AI Tools
 .claude/
 .cursor/

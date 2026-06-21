@@ -57,6 +57,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${cormorant.variable} ${raleway.variable} ${italiana.variable} ${irishGrover.variable} ${kanit.variable}`} suppressHydrationWarning>
       <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="preload" as="image" href="/assets/Layer3_Background.png" />
         <link rel="preload" as="image" href="/assets/Layer2_Building.png" />
         <link rel="preload" as="image" href="/assets/Layer1_Foreground.png" />

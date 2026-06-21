@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useMuseum } from "@/context/MuseumContext";
+import { useIsMobile } from "@/hooks/useIsMobile";
 
 const BLUE       = "#305C8C";
 const LABEL_TEXT = "#F7F4EE";
@@ -64,6 +65,10 @@ const fadeIn = (delay: number) => ({
 export default function LandingTitle() {
   const { isLanding, dismissLanding, phase, enterRoom } = useMuseum();
   const [hoverTitle, setHoverTitle] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const isMobile = useIsMobile();
+
+  useEffect(() => { setMounted(true); }, []);
 
   const show = isLanding || phase === "overview";
 
@@ -81,17 +86,18 @@ export default function LandingTitle() {
 
           {/* ── TOP LEFT: Identity + Archive label ── */}
           <motion.div
-            className="absolute top-8 left-10 pointer-events-auto"
+            className="absolute pointer-events-auto"
+            style={{ top: "clamp(12px, 3.5vh, 32px)", left: "clamp(12px, 2.8vw, 40px)" }}
             {...fadeUp(0.3)}
           >
             {/* Eyebrow */}
             <p style={{
               fontFamily:    RL,
-              fontSize:      "18px",
+              fontSize:      "clamp(9px, 1.25vw, 18px)",
               letterSpacing: "0.32em",
               textTransform: "uppercase",
               color:         GOLD + "0.60)",
-              marginBottom:  "12px",
+              marginBottom:  "clamp(6px, 1.5vh, 12px)",
             }}>
               PRIVATE COLLECTION
             </p>
@@ -106,7 +112,7 @@ export default function LandingTitle() {
             >
               <h1 style={{
                 fontFamily:    IT,
-                fontSize:      "clamp(2.2rem, 3.6vw, 4.4rem)",
+                fontSize:      "clamp(1.5rem, 3.6vw, 4.4rem)",
                 fontWeight:    400,
                 letterSpacing: "0.12em",
                 color:         hoverTitle ? CREAM + "1.0)" : CREAM + "0.92)",
@@ -121,7 +127,7 @@ export default function LandingTitle() {
 
               <p style={{
                 fontFamily:    RL,
-                fontSize:      "20px",
+                fontSize:      "clamp(9px, 1.4vw, 20px)",
                 letterSpacing: "0.36em",
                 textTransform: "uppercase",
                 color:         hoverTitle ? CREAM + "0.80)" : CREAM + "0.58)",
@@ -170,54 +176,55 @@ export default function LandingTitle() {
 
           </motion.div>
 
-          {/* ── CENTER LEFT: Instruction ── */}
-          <motion.div
-            className="absolute left-10 pointer-events-none"
-            style={{ top: "42%", transform: "translateY(-50%)" }}
-            {...fadeIn(0.85)}
-          >
-            {/* Thin blue rule */}
-            <div style={{ width: "24px", height: "1px", background: `rgba(48,92,140,0.45)`, marginBottom: "14px" }} />
+          {/* ── CENTER LEFT: Instruction — desktop only ── */}
+          {mounted && !isMobile && (
+            <motion.div
+              className="absolute pointer-events-none hidden lg:block"
+              style={{ top: "42%", transform: "translateY(-50%)", left: "clamp(12px, 2.8vw, 40px)" }}
+              {...fadeIn(0.85)}
+            >
+              {/* Thin blue rule */}
+              <div style={{ width: "24px", height: "1px", background: `rgba(48,92,140,0.45)`, marginBottom: "14px" }} />
 
-            {/* Box fits text — inline-block */}
-            <MuseumLabel size="lg" style={{ marginBottom: "10px" }}>
-              SELECT A FRAME
-            </MuseumLabel>
+              <MuseumLabel size="lg" style={{ marginBottom: "10px" }}>
+                SELECT A FRAME
+              </MuseumLabel>
 
-            <p style={{
-              fontFamily:    IT,
-              fontSize:      "clamp(0.95rem, 1.5vw, 1.2rem)",
-              fontWeight:    400,
-              fontStyle:     "italic",
-              color:         CREAM + "0.58)",
-              lineHeight:    1.3,
-              letterSpacing: "0.04em",
-              margin:        "0 0 8px",
-            }}>
-              to open the archive
-            </p>
+              <p style={{
+                fontFamily:    IT,
+                fontSize:      "clamp(0.95rem, 1.5vw, 1.2rem)",
+                fontWeight:    400,
+                fontStyle:     "italic",
+                color:         CREAM + "0.58)",
+                lineHeight:    1.3,
+                letterSpacing: "0.04em",
+                margin:        "0 0 8px",
+              }}>
+                to open the archive
+              </p>
 
-            <p style={{
-              fontFamily:    KN,
-              fontSize:      "18px",
-              letterSpacing: "0.04em",
-              color:         `rgba(48,92,140,0.70)`,
-              lineHeight:    1.4,
-              margin:        0,
-            }}>
-              เลือกกรอบรูปเพื่อเข้าชมห้องจัดแสดง
-            </p>
-          </motion.div>
+              <p style={{
+                fontFamily:    KN,
+                fontSize:      "clamp(13px, 3.5vw, 18px)",
+                letterSpacing: "0.04em",
+                color:         `rgba(48,92,140,0.70)`,
+                lineHeight:    1.4,
+                margin:        0,
+              }}>
+                เลือกกรอบรูปเพื่อเข้าชมห้องจัดแสดง
+              </p>
+            </motion.div>
+          )}
 
           {/* ── BOTTOM LEFT: CURATED WORKS ── */}
           <motion.div
             className="absolute"
-            style={{ bottom: "5.5%", left: "2.5rem" }}
+            style={{ bottom: "5.5%", left: "clamp(12px, 2.8vw, 40px)" }}
             {...fadeIn(1.3)}
           >
             <p style={{
               fontFamily:    RL,
-              fontSize:      "18px",
+              fontSize:      "clamp(8px, 1.25vw, 18px)",
               letterSpacing: "0.32em",
               textTransform: "uppercase",
               color:         CREAM + "0.45)",
@@ -229,8 +236,8 @@ export default function LandingTitle() {
 
           {/* ── BOTTOM RIGHT: Navigation links ── */}
           <motion.div
-            className="absolute bottom-8 right-10 text-right pointer-events-auto"
-            style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "14px" }}
+            className="absolute text-right pointer-events-auto"
+            style={{ bottom: "clamp(12px, 3.5vh, 32px)", right: "clamp(14px, 2.8vw, 40px)", display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "14px" }}
             {...fadeIn(1.4)}
           >
             {/* ABOUT ME — large hero text */}
@@ -252,7 +259,7 @@ export default function LandingTitle() {
                 style={{
                   display:       "block",
                   fontFamily:    IT,
-                  fontSize:      "clamp(2.0rem, 3.2vw, 2.6rem)",
+                  fontSize:      "clamp(1.2rem, 3.2vw, 2.6rem)",
                   letterSpacing: "0.12em",
                   color:         CREAM + "0.82)",
                   transition:    "color 350ms ease",
@@ -271,27 +278,29 @@ export default function LandingTitle() {
             />
           </motion.div>
 
-          {/* ── RIGHT EDGE: vertical instruction ── */}
-          <motion.div
-            className="absolute"
-            style={{ right: "2.5rem", top: "50%", transform: "translateY(-50%)" }}
-            {...fadeIn(1.4)}
-          >
-            <span
-              style={{
-                writingMode:   "vertical-lr",
-                display:       "block",
-                transform:     "rotate(180deg)",
-                fontFamily:    RL,
-                fontSize:      "18px",
-                letterSpacing: "0.26em",
-                textTransform: "uppercase",
-                color:         CREAM + "0.32)",
-              }}
+          {/* ── RIGHT EDGE: vertical instruction — hidden on mobile ── */}
+          {mounted && !isMobile && (
+            <motion.div
+              className="absolute"
+              style={{ right: "clamp(12px, 2.8vw, 40px)", top: "50%", transform: "translateY(-50%)" }}
+              {...fadeIn(1.4)}
             >
-              Click on photo frame to explore
-            </span>
-          </motion.div>
+              <span
+                style={{
+                  writingMode:   "vertical-lr",
+                  display:       "block",
+                  transform:     "rotate(180deg)",
+                  fontFamily:    RL,
+                  fontSize:      "10px",
+                  letterSpacing: "0.22em",
+                  textTransform: "uppercase",
+                  color:         CREAM + "0.28)",
+                }}
+              >
+                Click on photo frame to explore
+              </span>
+            </motion.div>
+          )}
 
         </motion.div>
       )}

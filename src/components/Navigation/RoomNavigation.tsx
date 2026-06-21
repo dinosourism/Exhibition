@@ -37,8 +37,8 @@ export default function RoomNavigation() {
       className="fixed inset-0 pointer-events-none"
       style={{ zIndex: 1033 }}
     >
-      {/* Room label — top center */}
-      <div className="absolute top-6 left-1/2 -translate-x-1/2 text-center pointer-events-none">
+      {/* Room label — top center (hidden on mobile, room name is in dialog header) */}
+      <div className="absolute top-6 left-1/2 -translate-x-1/2 text-center pointer-events-none hidden md:block">
         <p className="caption text-museum-mid tracking-[0.4em] mb-1">
           {String(roomIdx + 1).padStart(2, "0")} / {ROOM_ORDER.length}
         </p>

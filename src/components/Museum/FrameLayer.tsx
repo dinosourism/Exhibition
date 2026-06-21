@@ -88,8 +88,17 @@ export default function FrameLayer() {
   const { hoveredRoom, phase } = useMuseum();
   const interactive = phase === "overview";
   const [mounted, setMounted] = useState(false);
+  const [mousePos, setMousePos] = useState({ x: 0.5, y: 0.5 });
 
   useEffect(() => { setMounted(true); }, []);
+
+  useEffect(() => {
+    const onMove = (e: MouseEvent) => {
+      setMousePos({ x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight });
+    };
+    window.addEventListener("mousemove", onMove, { passive: true });
+    return () => window.removeEventListener("mousemove", onMove);
+  }, []);
 
   return (
     <>
@@ -123,7 +132,7 @@ export default function FrameLayer() {
                 />
               </div>
 
-              {/* Glass reflection sweep */}
+              {/* Glass reflection sweep — masked to the frame PNG shape */}
               <div style={{
                 position:        "absolute",
                 inset:           0,
@@ -131,6 +140,12 @@ export default function FrameLayer() {
                 transformOrigin: `${room.xPct * 100}% ${room.yPct * 100}%`,
                 transition:      "transform 600ms ease-in-out",
                 overflow:        "hidden",
+                maskImage:       `url(${room.frameSrc})`,
+                maskSize:        "cover",
+                maskPosition:    "center",
+                WebkitMaskImage: `url(${room.frameSrc})`,
+                WebkitMaskSize:  "cover",
+                WebkitMaskPosition: "center",
               }}>
                 <GlassReflection active={hovered} />
               </div>
@@ -151,8 +166,8 @@ export default function FrameLayer() {
                     key={`flies-${room.id}`}
                     style={{
                       position:      "fixed",
-                      left:          `${room.xPct * 100}%`,
-                      top:           `${room.yPct * 100}%`,
+                      left:          `${mousePos.x * 100}%`,
+                      top:           `${mousePos.y * 100}%`,
                       width:         "1px",
                       height:        "1px",
                       pointerEvents: "none",

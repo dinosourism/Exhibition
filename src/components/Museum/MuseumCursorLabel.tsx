@@ -5,7 +5,8 @@ import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useMuseum } from "@/context/MuseumContext";
 
-const BLUE  = "#305C8C";
+const BG    = "#2e2e2b";
+const GOLD  = "#b8a87a";
 const CREAM = "#F7F4EE";
 const IT    = "var(--font-italiana)";
 const KN    = "var(--font-kanit)";
@@ -103,7 +104,8 @@ export default function MuseumCursorLabel() {
             zIndex:        1020,
             pointerEvents: "none",
             userSelect:    "none",
-            background:    BLUE,
+            background:    BG,
+            border:        `1px solid ${GOLD}44`,
             borderRadius:  0,
             padding:       "9px 14px",
             boxShadow:     "0 4px 16px rgba(0,0,0,0.22)",
@@ -113,7 +115,7 @@ export default function MuseumCursorLabel() {
             fontFamily:    KN,
             fontSize:      "9px",
             letterSpacing: "0.15em",
-            color:         `${CREAM}77`,
+            color:         GOLD,
             margin:        "0 0 3px",
             textTransform: "uppercase",
             lineHeight:    1,

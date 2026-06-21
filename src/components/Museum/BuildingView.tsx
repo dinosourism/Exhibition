@@ -155,6 +155,20 @@ export default function BuildingView() {
       showRoomPicker(e.clientX, e.clientY);
     };
 
+    const onTouchEnd = (e: TouchEvent) => {
+      if (!activeRef.current) return;
+      const touch = e.changedTouches[0];
+      for (const room of ROOMS) {
+        if (hitTest(room.frameSrc, touch.clientX, touch.clientY)) {
+          const targetId = (room.openRoom ?? room.id) as RoomId;
+          enterRoom(targetId);
+          document.body.style.cursor = "auto";
+          return;
+        }
+      }
+      // No frame hit on mobile — do nothing
+    };
+
     // Smooth parallax — only runs while mouse is moving or animation is settling
     const tick = () => {
       const LERP = 0.05;
@@ -186,12 +200,14 @@ export default function BuildingView() {
 
     window.addEventListener("mousemove", onMove, { passive: true });
     window.addEventListener("click", onClick);
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
     document.addEventListener("mouseleave", onLeave);
     // RAF starts on first mousemove — not immediately at mount
 
     return () => {
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("click", onClick);
+      window.removeEventListener("touchend", onTouchEnd);
       document.removeEventListener("mouseleave", onLeave);
       cancelAnimationFrame(rafRef.current);
     };
