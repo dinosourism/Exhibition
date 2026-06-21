@@ -26,7 +26,7 @@ const PICKER_ROOMS = [
 
 export default function RoomPickerPopup() {
   const { roomPickerPos, hideRoomPicker, enterRoom } = useMuseum();
-  const isMobile = useIsMobile();
+  const isMobile = useIsMobile(1024);
   const [mounted,  setMounted]  = useState(false);
   const [hovered,  setHovered]  = useState<string | null>(null);
   const [stablePos, setStablePos] = useState<{ x: number; y: number } | null>(null);

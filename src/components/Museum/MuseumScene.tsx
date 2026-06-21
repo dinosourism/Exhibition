@@ -53,7 +53,7 @@ const SECONDARY_VIDEOS = [
 
 export default function MuseumScene() {
   const { phase, currentRoom, isLanding, dismissLanding, exitRoom } = useMuseum();
-  const isMobile = useIsMobile();
+  const isMobile = useIsMobile(1024);
 
   // Idle preload secondary assets once building view is ready
   useEffect(() => {
